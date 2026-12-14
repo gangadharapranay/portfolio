@@ -61,17 +61,26 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={copyEmail}
-            className="hidden items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card px-3 py-2 font-mono text-xs text-ink-secondary transition hover:border-accent-teal/40 hover:text-ink-primary dark:border-white/10 dark:bg-dark-card dark:text-slate-400 dark:hover:text-white sm:flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card px-3 py-2 font-mono text-xs text-ink-secondary transition hover:border-accent-teal/40 hover:text-ink-primary dark:border-white/10 dark:bg-dark-card dark:text-slate-400 dark:hover:text-white md:flex"
             aria-label="Copy email address"
           >
-            <Copy className="h-3.5 w-3.5" aria-hidden />
+            <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden />
             <span className="max-w-[140px] truncate lg:max-w-none">
               {portfolioData.contact.email}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="flex items-center justify-center rounded-lg border border-surface-border bg-surface-card p-2 text-ink-secondary transition hover:border-accent-teal/40 hover:text-ink-primary md:hidden dark:border-white/10 dark:bg-dark-card dark:text-slate-400 dark:hover:text-white"
+            aria-label="Copy email address"
+          >
+            <Copy className="h-4 w-4" aria-hidden />
           </button>
 
           <button
@@ -120,17 +129,17 @@ export function Header() {
                 </a>
               </li>
             ))}
-            <li>
+            <li className="pt-1">
               <button
                 type="button"
                 onClick={() => {
                   void copyEmail();
                   setMobileOpen(false);
                 }}
-                className="flex items-center gap-2 py-1 font-mono text-xs text-accent-teal dark:text-dark-teal"
+                className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-surface-border bg-surface-card px-3 py-2.5 font-mono text-xs text-ink-secondary transition hover:border-accent-teal/40 dark:border-white/10 dark:bg-dark-card dark:text-slate-400"
               >
-                <Copy className="h-3.5 w-3.5" />
-                Copy email
+                <Copy className="h-3.5 w-3.5 shrink-0 text-accent-teal dark:text-dark-teal" aria-hidden />
+                <span className="truncate">{portfolioData.contact.email}</span>
               </button>
             </li>
           </ul>

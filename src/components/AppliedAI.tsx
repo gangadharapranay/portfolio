@@ -32,7 +32,7 @@ function PillarPanel({ pillar }: { pillar: AiCapabilityPillar }) {
       exit={reducedMotion ? undefined : { opacity: 0, y: 8 }}
       transition={editorialTransition}
     >
-      <div className="flex flex-col gap-4 border-b border-surface-border pb-6 dark:border-white/10 sm:flex-row sm:items-start sm:justify-between">
+      <div className="border-b border-surface-border pb-6 dark:border-white/10">
         <div className="flex gap-3">
           <div
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-teal/10 text-accent-teal dark:bg-dark-teal/15 dark:text-dark-teal"
@@ -40,18 +40,20 @@ function PillarPanel({ pillar }: { pillar: AiCapabilityPillar }) {
           >
             <Icon className="h-5 w-5" />
           </div>
-          <div>
-            <h3 className="text-lg font-semibold text-ink-primary dark:text-white">
-              {pillar.title}
-            </h3>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <h3 className="text-base font-semibold leading-snug text-ink-primary sm:text-lg dark:text-white">
+                {pillar.title}
+              </h3>
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-accent-amber dark:text-dark-amber">
+                Capability
+              </span>
+            </div>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary dark:text-slate-400">
               {pillar.summary}
             </p>
           </div>
         </div>
-        <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-widest text-accent-amber dark:text-dark-amber">
-          Capability
-        </span>
       </div>
 
       <ul className="mt-6 space-y-5">
@@ -112,7 +114,7 @@ export function AppliedAI() {
           viewport={viewportOnce}
         >
           <div
-            className="mb-6 flex flex-wrap gap-2"
+            className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="tablist"
             aria-label="Applied AI capability areas"
           >
@@ -127,7 +129,7 @@ export function AppliedAI() {
                   aria-selected={selected}
                   aria-controls={`ai-panel-${tab.id}`}
                   onClick={() => setActiveId(tab.id)}
-                  className={`rounded-full border px-4 py-2 font-mono text-xs font-medium transition ${
+                  className={`shrink-0 rounded-full border px-4 py-2 font-mono text-xs font-medium transition ${
                     selected
                       ? "border-accent-teal bg-accent-teal text-white dark:border-dark-teal dark:bg-dark-teal dark:text-dark-bg"
                       : "border-surface-border bg-surface-card text-ink-secondary hover:border-accent-teal/40 dark:border-white/10 dark:bg-dark-card dark:text-slate-400"
